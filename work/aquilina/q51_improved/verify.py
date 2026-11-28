@@ -52,10 +52,15 @@ rec("-", "-", "n_female == (Q260==2)", (sub["n_female"] == (fem == 2).astype(int
 
 # ---- per-target checks
 recode = {4: 0, 3: 1, 2: 2, 1: 3}
-for target in ("target4", "target3", "binary_any", "binary_recurring"):
-    jpath, npath = HERE / "results" / f"{target}.json", HERE / "private" / f"test_predictions_{target}.npz"
+RUNS = [(t, HERE / "results" / f"{t}.json", HERE / "private" / f"test_predictions_{t}.npz")
+        for t in ("target4", "target3", "binary_any", "binary_recurring")]
+RUNS += [(t, HERE / "results" / f"round2_{t}.json", HERE / "private" / f"round2_test_predictions_{t}.npz")
+         for t in ("target4", "target3", "binary_any", "binary_recurring")]
+for target, jpath, npath in RUNS:
+    if "round2" in jpath.name and not jpath.exists():
+        continue
     if not (jpath.exists() and npath.exists()):
-        rec(target, "-", "all results checks", None, "SKIPPED (no results yet)")
+        rec(target, "-", f"all results checks ({jpath.name})", None, "SKIPPED (no results yet)")
         continue
     res, z = json.load(open(jpath)), np.load(npath)
     key, y = z["key"], z["y"]
@@ -74,8 +79,9 @@ for target in ("target4", "target3", "binary_any", "binary_recurring"):
     meta = df.set_index("meta_source_row").loc[key]
     w = (meta["meta_W_WEIGHT"] * meta["meta_S018"]).to_numpy()
     for step in res["steps"]:
-        sid = step["id"]
-        pred, prob = z[f"{sid}_pred"], z[f"{sid}_prob"]
+        sid = step["id"] if "round2" not in jpath.name else "round2 " + step["id"]
+        key_id = step["id"]
+        pred, prob = z[f"{key_id}_pred"], z[f"{key_id}_prob"]
         # 4. probabilities
         rec(target, sid, "prob shape & rows sum to 1", prob.shape == (len(y), ncls) and np.abs(prob.sum(1) - 1).max() < 1e-6)
 
