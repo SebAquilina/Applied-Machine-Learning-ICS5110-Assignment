@@ -74,3 +74,7 @@ The respondent file is written to `work/muscat/three_class/private/ICS5110_Q51_c
 The code reconstructs the original 80/20 split and five shuffled training folds with seed 42 using the original four answers for stratification, then checks both assignment hashes against the four-class run. It learns only from the 18 designated inputs. The source key, country, year, weights and optional cash-shortage measure are excluded. Within each training fold, the pipeline fits a scaler and multinomial logistic regression with L2 regularisation and the lbfgs solver. It tests C values of 0.01, 0.1, 1 and 10 with ordinary and balanced weights. Mean validation macro-F1 selected balanced weights and C = 0.01 (0.43017). The final fit used all 77,363 training respondents. Exact package versions and validation scores are in the metrics file.
 
 The test errors of the original model motivated the new grouping, so the comparison is exploratory. Independent confirmation requires untouched respondents. This split measures performance within the participating survey samples. It cannot establish transfer to an unseen country.
+
+## Later model comparisons
+
+[Boosted trees on the original inputs](boosted_trees/README.md) · [CatBoost and LightGBM with the expanded inputs](expanded_models/README.md)
