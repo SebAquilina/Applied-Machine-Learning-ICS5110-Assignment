@@ -52,7 +52,7 @@ rec("-", "-", "n_female == (Q260==2)", (sub["n_female"] == (fem == 2).astype(int
 
 # ---- per-target checks
 recode = {4: 0, 3: 1, 2: 2, 1: 3}
-for target in ("target4", "target3"):
+for target in ("target4", "target3", "binary_any", "binary_recurring"):
     jpath, npath = HERE / "results" / f"{target}.json", HERE / "private" / f"test_predictions_{target}.npz"
     if not (jpath.exists() and npath.exists()):
         rec(target, "-", "all results checks", None, "SKIPPED (no results yet)")
@@ -62,7 +62,8 @@ for target in ("target4", "target3"):
     # 1. keys
     rec(target, "-", "npz keys == derived test keys", len(key) == 19341 and set(key) == te_set and len(set(key)) == len(key))
     # 2. labels
-    lab = df.set_index("meta_source_row").loc[key, target].to_numpy()
+    truth = df.assign(binary_any=(df["target4"] > 0).astype(int), binary_recurring=(df["target4"] >= 2).astype(int))
+    lab = truth.set_index("meta_source_row").loc[key, target].to_numpy()
     rec(target, "-", "npz y == CSV target", (y == lab).all())
     samp = np.random.default_rng(0).choice(key, 2000, replace=False)
     q = raw["Q51"].to_numpy()[samp - 1]
@@ -98,7 +99,8 @@ for target in ("target4", "target3"):
             for c, d in enumerate(step["per_class"]))
         rec(target, sid, "per-class prec/rec/f1/support/predicted", ok)
         # 5. recurring alert
-        score, obs = prob[:, 2:].sum(1), y >= 2
+        first = 1 if ncls == 2 else 2  # binary: class 1; three or four answers: sometimes or often
+        score, obs = prob[:, first:].sum(1), y >= first
         ok = True
         for a in step["recurring_alert"]["test"]:
             fl = score >= a["threshold"]

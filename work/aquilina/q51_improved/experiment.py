@@ -26,8 +26,9 @@ from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (accuracy_score, cohen_kappa_score, confusion_matrix, f1_score,
-                             mean_absolute_error, precision_recall_fscore_support, recall_score)
+from sklearn.metrics import (accuracy_score, average_precision_score, cohen_kappa_score, confusion_matrix,
+                             f1_score, mean_absolute_error, precision_recall_fscore_support, recall_score,
+                             roc_auc_score)
 from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, SplineTransformer, StandardScaler
@@ -41,7 +42,12 @@ KEY = "meta_source_row"
 SPLIT_SHA256 = "7d807fe1cb8217757fd8af4ed7ec86f56056aedd0f2b0934c5d77ecbd77fb0cf"
 FOLDS_SHA256 = "c574cff340599c48a56166cb77e9aca6cba4a404dfb7f5302f89343b607789b2"
 LABELS = {"target4": ["Never", "Rarely", "Sometimes", "Often"],
-          "target3": ["Never", "Rarely", "Sometimes or often"]}
+          "target3": ["Never", "Rarely", "Sometimes or often"],
+          "binary_any": ["Never", "Any shortage"],
+          "binary_recurring": ["Never or rarely", "Sometimes or often"]}
+# Lowest class counted as a positive in the cost-weighted alert: recurring shortage for 3 and 4 answers.
+FIRST_POSITIVE = {"target4": 2, "target3": 2, "binary_any": 1, "binary_recurring": 1}
+TARGETS = list(LABELS)
 MATTHIAS_TEST_MACRO_F1 = {"target4": 0.30434226452004676, "target3": 0.4318}  # his reported results
 
 
@@ -53,6 +59,8 @@ def assignment_digest(frame):
 
 def load():
     data = pd.read_csv(DATA).sort_values(KEY).reset_index(drop=True)
+    data["binary_any"] = (data["target4"] > 0).astype(int)  # often, sometimes or rarely vs never
+    data["binary_recurring"] = (data["target4"] >= 2).astype(int)  # sometimes or often vs rarely or never
     # Matthias's proposed_split: sort by key, stratify on the four answers, 80/20, seed 42.
     _, test_keys = train_test_split(data[KEY], test_size=0.20, random_state=42, stratify=data["target4"])
     split = np.where(data[KEY].isin(test_keys), "test", "train")
@@ -300,16 +308,16 @@ def scores(y, pred, classes, weights=None):
             "quadratic_weighted_kappa": float(cohen_kappa_score(y, pred, weights="quadratic", sample_weight=weights))}
 
 
-def alert_counts(y, score, threshold):
-    """Matthias's illustrative recurring-shortage alert: 2 units per miss, 1 per false alarm."""
-    observed, flagged = np.asarray(y) >= 2, np.asarray(score) >= threshold
+def alert_counts(y, score, threshold, first=2):
+    """Matthias's illustrative alert: 2 units per miss, 1 per false alarm. Positive = class >= first."""
+    observed, flagged = np.asarray(y) >= first, np.asarray(score) >= threshold
     misses, alarms = int((observed & ~flagged).sum()), int((~observed & flagged).sum())
     return {"threshold": float(threshold), "respondents": int(observed.size), "hits": int((observed & flagged).sum()),
             "misses": misses, "false_alarms": alarms, "illustrative_cost": 2 * misses + alarms}
 
 
-def choose_alert(y, oof_score):
-    rows = [alert_counts(y, oof_score, step / 100) for step in range(0, 101, 5)]
+def choose_alert(y, oof_score, first=2):
+    rows = [alert_counts(y, oof_score, step / 100, first) for step in range(0, 101, 5)]
     return min(rows, key=lambda r: (r["illustrative_cost"], -r["threshold"]))["threshold"]
 
 
@@ -334,18 +342,23 @@ def evaluate(step, cv, tr, te, target):
     y = te[target].to_numpy()
     weights = te["meta_W_WEIGHT"].to_numpy() * te["meta_S018"].to_numpy()
     precision, recall, f1, support = precision_recall_fscore_support(y, pred, labels=classes, zero_division=0)
-    recurring = prob[:, 2:].sum(axis=1)
-    cutoff = choose_alert(tr[target].to_numpy(), cv["oof"][:, 2:].sum(axis=1))
+    first = FIRST_POSITIVE[target]
+    recurring = prob[:, first:].sum(axis=1)
+    cutoff = choose_alert(tr[target].to_numpy(), cv["oof"][:, first:].sum(axis=1), first)
     older = (te["x_age"].ge(65) & te["x_age_missing"].eq(0)).to_numpy()
+    positive = y >= first
     return pred, prob, {
         "test": scores(y, pred, classes), "survey_weighted_test": scores(y, pred, classes, weights),
         "per_class": [{"label": LABELS[target][c], "support": int(support[c]), "precision": float(precision[c]),
                        "recall": float(recall[c]), "f1": float(f1[c]), "predicted": int((pred == c).sum())}
                       for c in classes],
         "confusion_actual_by_predicted": confusion_matrix(y, pred, labels=classes).tolist(),
-        "recurring_alert": {"chosen_cutoff_from_training_oof": cutoff,
-                            "test": [alert_counts(y, recurring, t) for t in sorted({0.5, cutoff})],
-                            "test_age_65_plus": [alert_counts(y[older], recurring[older], t) for t in sorted({0.5, cutoff})]},
+        "recurring_alert": {"positive_classes": LABELS[target][first:], "chosen_cutoff_from_training_oof": cutoff,
+                            "roc_auc": float(roc_auc_score(positive, recurring)),
+                            "average_precision": float(average_precision_score(positive, recurring)),
+                            "test": [alert_counts(y, recurring, t, first) for t in sorted({0.5, cutoff})],
+                            "test_age_65_plus": [alert_counts(y[older], recurring[older], t, first)
+                                                 for t in sorted({0.5, cutoff})]},
     }
 
 
@@ -401,6 +414,8 @@ def to_json(value):
 def run(target, only, jobs):
     tr, te, folds = load()
     ladder = [s for s in steps(tr) if not only or s["id"] in only or s.get("reuse") in only]
+    if len(LABELS[target]) == 2:  # ordered models add nothing with two answers
+        ladder = [s for s in ladder if s["model"] != "ordinal"]
     done, rows, predictions, reference = {}, [], {}, None
     for step in ladder:
         started = time.time()
@@ -444,16 +459,17 @@ def with_multipliers(cv, tr, folds, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", choices=["target4", "target3", "both"], default="both")
+    parser.add_argument("--target", choices=[*TARGETS, "both", "binary"], default="both")
     parser.add_argument("--only", nargs="*", help="Run only these step ids, e.g. S0 S1")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
     RESULTS.mkdir(exist_ok=True)
-    for target in (["target4", "target3"] if args.target == "both" else [args.target]):
+    chosen = {"both": ["target4", "target3"], "binary": ["binary_any", "binary_recurring"]}.get(args.target, [args.target])
+    for target in chosen:
         rows, predictions, te = run(target, args.only, args.jobs)
         payload = {"target": target, "classes": LABELS[target], "rows": 96704, "train_n": 77363, "test_n": len(te),
                    "split_sha256": SPLIT_SHA256, "folds_sha256": FOLDS_SHA256,
-                   "matthias_reported_test_macro_f1": MATTHIAS_TEST_MACRO_F1[target],
+                   "matthias_reported_test_macro_f1": MATTHIAS_TEST_MACRO_F1.get(target),
                    "selection": "mean macro-F1 over Matthias's five training folds; test scored once per step",
                    "steps": rows,
                    "versions": {"python": platform.python_version(), "sklearn": sklearn.__version__,

@@ -29,7 +29,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from threadpoolctl import threadpool_limits
 
 import experiment as base
-from experiment import (HERE, KEY, LABELS, RESULTS, CountryInteraction, ImputedSpline, WeightedLogistic,
+from experiment import (HERE, KEY, LABELS, TARGETS, RESULTS, CountryInteraction, ImputedSpline, WeightedLogistic,
                         bootstrap_gain, class_weights, columns, cross_validate, evaluate, load, macro_f1,
                         to_json, with_multipliers)
 
@@ -160,16 +160,19 @@ def unseen_countries(tr, target, step_configs, jobs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", choices=["target4", "target3", "both"], default="both")
+    parser.add_argument("--target", choices=[*TARGETS, "both", "binary"], default="both")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
-    for target in (["target4", "target3"] if args.target == "both" else [args.target]):
+    chosen = {"both": ["target4", "target3"], "binary": ["binary_any", "binary_recurring"]}.get(args.target, [args.target])
+    for target in chosen:
         tr, te, folds = load()
         tr, blocks = extra_columns(tr)
         te, _ = extra_columns(te)
         rows, predictions, done, reference = [], {}, {}, None
         classes = list(range(len(LABELS[target])))
         for step in steps(tr, blocks):
+            if step["model"] == "hurdle" and len(LABELS[target]) == 2:
+                continue  # a two-stage model needs more than two answers
             step = {**step, "builder": build}  # experiment.py fits models through this
             started = time.time()
             cv = cross_validate({**step, "multipliers": False}, tr, folds, target, args.jobs)
