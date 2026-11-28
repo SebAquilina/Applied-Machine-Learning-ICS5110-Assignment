@@ -74,7 +74,7 @@ The ROC-AUC rows for the binary targets are of the yes/no score itself. For thre
 ## What the results say
 
 1. **Country is the largest single gain, but it is memorisation.** On countries the model never saw, country indicators and GDP per head add nothing. Most of the country gain is each sample's own rate. This is the brief's warning that country averages do not describe individuals, now measured, and the report should say so.
-2. **People's own circumstances are what carries over to unseen countries.** Individual answers alone keep most of the score on unseen countries. Adding the worries and neighbourhood-security block (Q131–Q143, Q56) raises it further on three of the four targets. Which single items matter most is not yet measured.
+2. **People's own circumstances are what carries over to unseen countries.** Individual answers alone keep most of the score on unseen countries. Adding the worries and neighbourhood-security block (Q131–Q143, Q56) clearly raises it on three of the four targets (on the fourth the gain is 0.003). Which single items matter most is not yet measured.
 3. **Partial class weighting beats full balancing.** A strength of 0.5 to 0.75 beat Matthias's `balanced` setting on macro-F1 and on accuracy for every target.
 4. **More model flexibility buys little.** Boosted trees beat the best round 1 logistic regression by 0.01–0.02. The round 2 inputs then put logistic regression above the tree reference. Ordinal and two-stage models did not raise macro-F1, though the ordinal model has the best quadratic weighted kappa among the round 1 logistic models.
 5. **The 262-item broad screen adds only about 0.02**, and several of its items are plausibly consequences of hunger (for example life satisfaction). Use the focused set.
