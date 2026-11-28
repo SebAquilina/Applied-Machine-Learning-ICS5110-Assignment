@@ -254,7 +254,7 @@ def fit_fold(step, params, tr, folds, target, k):
     fit_rows, valid_rows = folds[k]
     with warnings.catch_warnings(), threadpool_limits(limits=1):
         warnings.simplefilter("error", ConvergenceWarning)
-        model = build(step, params).fit(tr.iloc[fit_rows], tr[target].iloc[fit_rows])
+        model = step.get("builder", build)(step, params).fit(tr.iloc[fit_rows], tr[target].iloc[fit_rows])
         return k, model.predict_proba(tr.iloc[valid_rows])
 
 
@@ -327,7 +327,7 @@ def evaluate(step, cv, tr, te, target):
     classes = list(range(len(LABELS[target])))
     with warnings.catch_warnings(), threadpool_limits(limits=4):
         warnings.simplefilter("error", ConvergenceWarning)
-        model = build(step, cv["selected"]["params"]).fit(tr, tr[target])
+        model = step.get("builder", build)(step, cv["selected"]["params"]).fit(tr, tr[target])
         prob = model.predict_proba(te)
     multipliers = np.asarray(cv.get("multipliers", np.ones(len(classes))))
     pred = (prob * multipliers).argmax(1)
