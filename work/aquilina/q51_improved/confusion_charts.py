@@ -92,6 +92,34 @@ def overview(target, items):
     plt.close(fig)
 
 
+def best_three(sid="R2-2"):
+    """The recommended model on four, three and two answers, side by side, with its tuned settings."""
+    panels = [("target4", "Four answers"), ("target3", "Three answers"), ("binary_any", "Two answers: any shortage vs never")]
+    fig, axes = plt.subplots(1, 3, figsize=(19, 6.6), facecolor="white", gridspec_kw={"width_ratios": [4, 3, 2.2]})
+    for ax, (target, title) in zip(axes, panels):
+        labels, step = next((l, s) for i, l, s in steps_for(target) if i == sid)
+        draw(ax, step["confusion_actual_by_predicted"], labels, size=10 if len(labels) > 3 else 11)
+        params = step["cv"]["selected"]["params"]
+        mult = step["cv"].get("multipliers")
+        rule = "" if not mult or all(abs(m - 1) < 1e-9 for m in mult) else \
+            "\nclass multipliers " + ", ".join(f"{m:.2f}" for m in mult)
+        ax.set_title(f"{title}\nmacro-F1 {step['test']['macro_f1']:.3f} · accuracy {step['test']['accuracy']:.1%}\n"
+                     f"C = {params['C']}, class-weight strength {params['strength']}{rule}",
+                     fontsize=10.5, color=INK, pad=10)
+        ax.set_xlabel("Predicted answer", fontsize=10, fontweight="bold", color=INK)
+    axes[0].set_ylabel("Reported answer", fontsize=10, fontweight="bold", color=INK)
+    fig.suptitle("Which food-shortage answers did the best model recognise?", x=0.01, ha="left",
+                 fontsize=16, fontweight="bold", color=INK)
+    fig.text(0.01, 0.905, "Recommended logistic regression (R2-2): Matthias's 18 inputs + 9 survey items + country + region "
+             "and town size + economic worries and neighbourhood security. Settings chosen on training folds only. "
+             "Read across each reported answer.", fontsize=9.5, color=MUTED)
+    fig.text(0.01, 0.015, "World Values Survey Wave 7  ·  19,341 test respondents  ·  Unweighted results  ·  "
+             "macro-F1 is not comparable across panels", fontsize=8.5, color=MUTED)
+    fig.tight_layout(rect=(0, 0.04, 1, 0.88))
+    fig.savefig(OUT / "best_three_targets.png", dpi=200, facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for target in TARGETS:
@@ -100,3 +128,4 @@ if __name__ == "__main__":
             single(target, sid, labels, step)
         overview(target, items)
         print(target, len(items), "models")
+    best_three()
