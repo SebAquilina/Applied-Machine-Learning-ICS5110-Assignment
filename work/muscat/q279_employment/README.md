@@ -2,6 +2,39 @@
 
 Matthias Muscat · ICS5110 Applied Machine Learning · 29 November 2026
 
+**Multinomial logistic regression had the highest five-fold macro-F1 (0.7109) and test macro-F1 (0.7155).** It classified 73.52% of 19,195 held-out respondents correctly. Linear SVM and linear regression also cleared Matthias’s target of 0.70 test macro-F1.
+
+[Nine assignment figures in one PDF](results/Q279_figures.pdf) · [Executed comparison notebook](Q279_comparison.ipynb) · [All test metrics and confusion counts](results/metrics.json)
+
+## Five methods on the same respondents
+
+| Method | Selected setting | Five-fold macro-F1 | Test macro-F1 | Test accuracy |
+|---|---|---:|---:|---:|
+| Multinomial logistic regression | C = 2.0 | 0.7109 | **0.7155** | **73.52%** |
+| Linear SVM | C = 0.1 | 0.7075 | 0.7119 | 72.84% |
+| Linear regression | Least squares on three class indicators | 0.7019 | 0.7054 | 72.85% |
+| Decision tree | Maximum depth 14, minimum leaf size 75 | 0.6866 | 0.6947 | 72.11% |
+| K-means | 36 clusters mapped to the three outputs | 0.4862 | 0.4972 | 56.09% |
+| Always predict paid employment | Most frequent training class | — | 0.2482 | 59.30% |
+
+The test difference between the validation winner and runner-up was 0.0036 macro-F1. A paired 95% bootstrap interval for logistic regression minus SVM was +0.0001 to +0.0070. This is a small lead within participating survey samples. Respondents from earlier experiments appear in this test set, and the evaluation does not establish performance in a new country or wave. The least-squares point estimate cleared 0.70, but its test interval (0.6984–0.7125) crossed the goal.
+
+![Five-method comparison with uncertainty intervals and accuracy](results/comparison.png)
+
+## What explains the performance differences?
+
+**Age separates retirement more clearly than it separates paid work from other statuses.** In training, fewer than 1% of respondents under 25 were retired, compared with 79.5% of those aged 75 or over. Middle age also had a higher paid-employment share than either end. Shuffling age reduced test macro-F1 by 0.269 for logistic regression and 0.277 for SVM. All three linear models used a spline for age, allowing the score to change direction. Shuffling country and region together reduced logistic macro-F1 by a further 0.103 in a separate experiment. The drops measure reliance on inputs and are not additive or causal. [Permutation results](results/permutation.csv)
+
+![Employment class sizes and age patterns](results/cohort.png)
+
+**Logistic regression and SVM made different trade-offs.** Logistic regression recognised 79.5% of paid workers, 72.2% of retired respondents and 61.5% of the other group. SVM recognised fewer paid workers (76.8%) but more retirees (74.6%) and more of the other group (63.8%). Logistic regression's largest error within the other group was assigning 1,907 people to paid work. Among unemployed respondents it assigned only 698 of 1,433 (48.7%) to the correct group, compared with 805 of 1,133 students (71.1%). These distinctions matter when summarising who the model misses. [Logistic regression figure](results/errors_logistic.png) · [SVM figure](results/errors_svm.png)
+
+**Least squares and the decision tree learned different patterns.** Employment categories have no numeric order, so least squares fitted a separate 0/1 indicator for each class, then chose the largest adjusted score. It recognised 78.2% of paid workers and 61.4% of the other group. The tree learnt threshold splits directly. Increasing maximum depth from 4 to 14 improved validation macro-F1 from 0.671 to 0.687. The selected tree recognised 79.5% of students but just 41.9% of unemployed respondents. Shuffling country and region reduced its macro-F1 by 0.015, compared with 0.066 for least squares. [Linear regression figure](results/errors_least_squares.png) · [Decision tree figure](results/errors_tree.png) · [Original-answer breakdown](results/original_answer_errors.csv)
+
+**K-means found groups with mixed employment statuses.** Its centres minimise within-cluster distances in the predictor space. The labels were used after fitting to learn a class distribution per cluster. Validation macro-F1 increased from 0.369 with 3 clusters to 0.486 with 36, with just six of the 36 clusters mapped to the other class after score adjustment. On the test set it identified only 26.9% of that class. Its adjusted Rand index against the three employment labels was 0.011. Even though its accuracy was below the majority rule, it recovered some members of all three classes and had higher macro-F1. [Cluster composition figure](results/clusters.png) · [K-means errors](results/errors_kmeans.png) · [Cluster counts](results/clusters.csv)
+
+![Test macro-F1 change from shuffling inputs](results/input_reliance.png)
+
 ## Cleaned cohort
 
 Of 97,220 Wave 7 v6.0 respondents, 95,987 reported a valid Q279 employment status. We excluded 1,233 missing employment answers and retained 11,612 people with at least one missing predictor. The table contains the 12 background fields, the original Q279 answer, the three-class outcome and the fold assignment. Only the 12 background fields enter a model. There are no respondent identifiers in the export.
@@ -23,3 +56,23 @@ python work/muscat/q279_employment/dataset.py
 ```
 
 This writes the cleaned respondent table to `private/Q279_clean.csv`. Its SHA-256 is recorded with the data and partition fingerprints. Rebuilding from the approved source respects the WVS redistribution condition. [Cleaning record](results/cleaning.json) · [Counts for all eight original answers](results/answer_counts.csv) · [Missing values by field](results/missingness.csv) · [WVS Wave 7 release](https://doi.org/10.14281/18241.24) · [WVS conditions of use](https://www.worldvaluessurvey.org/AJDownloadLicense.jsp)
+
+
+## Fitting and verification
+
+All methods used the same outcome, inputs, folds and test rows. Median imputation, scaling and one-hot encoding were fitted within each training fold. Low-frequency categories were grouped at 20 training occurrences. A numeric missingness indicator was available where the numeric imputer observed missing values; age in the spline models used median imputation and six knots. The supervised candidates used multinomial log loss, one-vs-rest squared hinge loss, least-squares error, or CART Gini impurity as appropriate. K-means used Euclidean distance, three initialisations and a fixed random seed. We compared 3, 12 and 36 clusters. All validation decisions used unweighted mean macro-F1. [Settings and all five fold scores](results/selection.json)
+
+For each model setting, five-fold training predictions selected factors for the retired and other scores from 1, 1.25, 1.5, 2, 2.5 and 3. The paid-work factor was fixed at 1. The final decision is the class with the largest adjusted score. SVM margins are converted to positive scores using softmax; least-squares scores are clipped at zero and normalised. These scores are used for decisions and were not calibrated as probabilities. For K-means, the score is the smoothed training class share of the nearest cluster. No test answer is used to fit the preprocessing, cluster centres, cluster mapping or decision factors.
+
+After building the cleaned CSV, run the following commands from the member experiment folder.
+
+```bash
+python explore.py
+python validate_methods.py
+python evaluate_methods.py
+python figures.py
+python verify.py
+python predict.py ../three_class/expanded_models/fictional_input.csv --method all
+```
+
+The private fitted bundle is `private/Q279_five_models.joblib`. The prediction command accepts 12 raw WVS fields and returns one class per method for each row in order. Use `--model` for a separately downloaded bundle and `--method logistic` to use logistic regression alone. The notebook displays the published results and can rerun the experiment with the approved source. Verification independently rebuilt the clean values and assignments from the release and reproduced every test decision and the eight original-answer error counts through the prediction command.

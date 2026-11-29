@@ -67,3 +67,7 @@ To try a different assignment, set `SPLIT_CSV` to a repository-relative CSV with
 ## Trying other survey questions
 
 The alternative-question study compares three-class employment and marital status, cash and food shortages, and a yes/no food-shortage target. It also tests two topics from the handover. [Model comparison, figures and reproducible code](alternative_questions/)
+
+## Employment-status classification
+
+Matthias's Q279 experiment predicts paid work, retirement or another reported status with five methods using all valid employment answers. [Cleaned cohort, notebook, figures and comparison](q279_employment/)
