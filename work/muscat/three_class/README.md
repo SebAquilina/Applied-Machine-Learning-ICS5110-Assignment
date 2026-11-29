@@ -77,4 +77,4 @@ The test errors of the original model motivated the new grouping, so the compari
 
 ## Later model comparisons
 
-[Boosted trees on the original inputs](boosted_trees/README.md) · [CatBoost and LightGBM with the expanded inputs](expanded_models/README.md)
+[Boosted trees on the original inputs](boosted_trees/README.md) · [CatBoost and LightGBM with the expanded inputs](expanded_models/README.md) · [Data exploration and two-stage model comparison](data_analysis/README.md)
