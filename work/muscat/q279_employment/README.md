@@ -4,6 +4,8 @@ Matthias Muscat · ICS5110 Applied Machine Learning · 29 November 2026
 
 **Multinomial logistic regression had the highest five-fold macro-F1 (0.7109) and test macro-F1 (0.7155).** It classified 73.52% of 19,195 held-out respondents correctly. In a follow-up scenario with a three-unit cost for missing an other-status respondent, linear SVM had the lowest total cost.
 
+[Assessment review and group submission status](Assessment_review.md) · [Interactive Q279 dashboard](Q279_dashboard.html)
+
 ## Study files
 
 | File | What it contains |
@@ -12,6 +14,7 @@ Matthias Muscat · ICS5110 Applied Machine Learning · 29 November 2026
 | [Nine assignment figures in one PDF](results/Q279_figures.pdf) · [Individual figures and tables](results/) | Cohort and age patterns, model comparison, input importance, errors for each method and cluster composition. |
 | [Executed comparison notebook](Q279_comparison.ipynb) | Tables and figures from the completed run. |
 | [Cleaning code](dataset.py) · [Cleaning record](results/cleaning.json) | Eligibility, 12 inputs, three-class mapping, split assignments and the cleaned CSV checksum. |
+| [Member dashboard](Q279_dashboard.html) · [Country transfer results](results/country_transfer.json) | Download and open the standalone HTML to compare decisions. The separate geographic evaluation compares matched mixed-country and unseen-country training. |
 | [Five methods](methods.py) · [Validation](validate_methods.py) · [Test evaluation](evaluate_methods.py) · [Verification](verify.py) | Code to fit, select and check each model. |
 | [Validation results](results/selection.json) · [Test results](results/metrics.json) | Settings, model scores, confusion counts and uncertainty intervals. |
 | [Decision analysis](decision_analysis.py) · [Decision and subgroup results](results/decision_analysis.json) | Class factors, review costs, survey weights, a confident error and checks by age and country. |
@@ -34,6 +37,10 @@ The private companion, `Q279_private_companion.zip`, contains the cleaned respon
 The test difference between the validation winner and runner-up was 0.0036 macro-F1. A paired 95% bootstrap interval for logistic regression minus SVM was +0.0001 to +0.0070. This is a small lead within participating survey samples. Respondents from earlier experiments appear in this test set, and the evaluation does not establish performance in a new country or wave. The linear regression test interval was 0.6984–0.7125.
 
 ![Five-method comparison with uncertainty intervals and accuracy](results/comparison.png)
+
+## What happens in countries excluded from fitting?
+
+In a supplementary test, five groups held out all training respondents from the countries being evaluated. A mixed-country control used the same training counts per class and the same 19,195 test people. Both conditions used logistic regression with C = 1 and equal class factors. Pooled macro-F1 was 0.7020 for the control and 0.6293 for countries excluded from training. All five country groups scored lower. The main comparison above uses its own validation-selected rule. [Code](country_transfer.py) · [Fold assignments, confusion counts and scores](results/country_transfer.json)
 
 ## What difference does the decision make?
 
@@ -69,7 +76,7 @@ The 12 inputs are country, region within country, urban/rural setting, sex, age,
 
 Previously assigned respondents retain their exact split and validation fold. The 417 newly eligible respondents who answered Q279 but had no valid Q51 answer receive a reproducible Q279-stratified split and training folds (seed 42). This gives 76,792 training and 19,195 test respondents. The earlier cross-question study required a valid response to several other questions. Here eligibility depends on Q279 alone.
 
-Place the approved CSV at the raw path documented in [the expanded benchmark](../three_class/expanded_models/README.md#reproduce-or-predict) and install its pinned requirements. From the repository root run:
+Place the approved CSV at the raw path documented in [the expanded benchmark](../three_class/expanded_models/README.md#reproduce-or-predict) and install the [pinned requirements](../three_class/expanded_models/requirements.txt). From the repository root run:
 
 ```bash
 python work/muscat/q279_employment/dataset.py
@@ -91,6 +98,8 @@ python explore.py
 python validate_methods.py
 python evaluate_methods.py
 python decision_analysis.py
+python country_transfer.py
+python dashboard.py
 python figures.py
 python verify.py
 python predict.py ../three_class/expanded_models/fictional_input.csv --method all
