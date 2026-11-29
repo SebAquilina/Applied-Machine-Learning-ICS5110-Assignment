@@ -1,0 +1,145 @@
+{
+  "test_n": 19195,
+  "positive_weight_n": 19195,
+  "ages_18_34_n": 6760,
+  "ages_18_34_true_other_n": 2717,
+  "families": {
+    "kmeans": {
+      "locked_factors": [
+        1.0,
+        2.0,
+        1.5
+      ],
+      "unit_cost_errors": 8429,
+      "missed_other": 3945,
+      "false_other": 1869,
+      "cost_with_three_for_missed_other": 16319,
+      "survey_weighted_macro_f1": 0.49143086722122103,
+      "young_group_sensitivity": [
+        {
+          "other_factor": 1.0,
+          "true_other_found_18_34": 405,
+          "false_other_18_34": 335
+        },
+        {
+          "other_factor": 2.0,
+          "true_other_found_18_34": 1596,
+          "false_other_18_34": 1671
+        }
+      ]
+    },
+    "logistic": {
+      "locked_factors": [
+        1.0,
+        1.0,
+        1.5
+      ],
+      "unit_cost_errors": 5082,
+      "missed_other": 2080,
+      "false_other": 2136,
+      "cost_with_three_for_missed_other": 9242,
+      "survey_weighted_macro_f1": 0.7150731060324761,
+      "young_group_sensitivity": [
+        {
+          "other_factor": 1.0,
+          "true_other_found_18_34": 1619,
+          "false_other_18_34": 774
+        },
+        {
+          "other_factor": 2.0,
+          "true_other_found_18_34": 2111,
+          "false_other_18_34": 1428
+        }
+      ]
+    },
+    "svm": {
+      "locked_factors": [
+        1.0,
+        1.25,
+        1.5
+      ],
+      "unit_cost_errors": 5214,
+      "missed_other": 1956,
+      "false_other": 2409,
+      "cost_with_three_for_missed_other": 9126,
+      "survey_weighted_macro_f1": 0.711472494182073,
+      "young_group_sensitivity": [
+        {
+          "other_factor": 1.0,
+          "true_other_found_18_34": 1562,
+          "false_other_18_34": 723
+        },
+        {
+          "other_factor": 2.0,
+          "true_other_found_18_34": 2282,
+          "false_other_18_34": 1762
+        }
+      ]
+    },
+    "least_squares": {
+      "locked_factors": [
+        1.0,
+        1.25,
+        1.5
+      ],
+      "unit_cost_errors": 5212,
+      "missed_other": 2085,
+      "false_other": 2222,
+      "cost_with_three_for_missed_other": 9382,
+      "survey_weighted_macro_f1": 0.7037852072901795,
+      "young_group_sensitivity": [
+        {
+          "other_factor": 1.0,
+          "true_other_found_18_34": 1508,
+          "false_other_18_34": 675
+        },
+        {
+          "other_factor": 2.0,
+          "true_other_found_18_34": 2244,
+          "false_other_18_34": 1680
+        }
+      ]
+    },
+    "tree": {
+      "locked_factors": [
+        1.0,
+        1.5,
+        1.5
+      ],
+      "unit_cost_errors": 5353,
+      "missed_other": 2210,
+      "false_other": 2144,
+      "cost_with_three_for_missed_other": 9773,
+      "survey_weighted_macro_f1": 0.6931400363989266,
+      "young_group_sensitivity": [
+        {
+          "other_factor": 1.0,
+          "true_other_found_18_34": 1729,
+          "false_other_18_34": 884
+        },
+        {
+          "other_factor": 2.0,
+          "true_other_found_18_34": 2204,
+          "false_other_18_34": 1538
+        }
+      ]
+    }
+  },
+  "unemployed_as_paid": {
+    "count": 690,
+    "max_unadjusted_paid_probability_percent_rounded": 99,
+    "with_raw_paid_probability_at_least_90pct": 73
+  },
+  "largest_test_samples": {
+    "CAN": {
+      "n": 781,
+      "observed_other": 136,
+      "correct_other": 52
+    },
+    "IDN": {
+      "n": 639,
+      "observed_other": 143,
+      "correct_other": 54
+    }
+  }
+}
