@@ -1,0 +1,36 @@
+{
+  "train_n": 75355,
+  "test_n": 18821,
+  "questions": {
+    "Q53": {
+      "labels": [
+        "Never",
+        "Rarely",
+        "Sometimes or often"
+      ],
+      "counts": [
+        11607,
+        3419,
+        3795
+      ],
+      "test_macro_f1": 0.532527921596675,
+      "accuracy": 0.6256309441581213,
+      "majority_macro_f1": 0.25430524516892333
+    },
+    "Q131": {
+      "labels": [
+        "Quite secure",
+        "Very secure",
+        "Not very or not at all secure"
+      ],
+      "counts": [
+        8893,
+        5413,
+        4515
+      ],
+      "test_macro_f1": 0.560979519802337,
+      "accuracy": 0.5669199298655757,
+      "majority_macro_f1": 0.21392316759279306
+    }
+  }
+}

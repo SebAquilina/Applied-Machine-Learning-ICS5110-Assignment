@@ -63,3 +63,7 @@ The [executed notebook](../../03_code/03_logistic_regression_muscat.ipynb) shows
 Sorting by source row and stratifying by Q51 with seed 42 gives 77,363 training respondents and 19,341 test respondents. Five-fold validation within training compares eight model settings by macro-F1, with scaling fitted inside each fold. The held-out macro-F1 was 0.304 for logistic regression and 0.204 for always predicting “never”. [Results by answer, model parameters and confusion matrix](results/logistic_regression/)
 
 To try a different assignment, set `SPLIT_CSV` to a repository-relative CSV with `meta_source_row` and `split` (train or test). Those outputs go to `work/muscat/private/logistic_regression_custom_split/`. Selecting `DATA_SOURCE = "demo"` runs a 600-row fictional example for code checks. [Member experiment protocol](https://github.com/SebAquilina/Applied-Machine-Learning-ICS5110-Assignment/issues/3#issuecomment-7220289828)
+
+## Trying other survey questions
+
+The alternative-question study compares three-class employment and marital status, cash and food shortages, and a yes/no food-shortage target. It also tests two topics from the handover. [Model comparison, figures and reproducible code](alternative_questions/)

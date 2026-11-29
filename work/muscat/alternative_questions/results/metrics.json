@@ -1,0 +1,407 @@
+{
+  "test_n": 18944,
+  "leading_new_three_class": "Q273",
+  "questions": {
+    "Q51": {
+      "labels": [
+        "Never",
+        "Rarely",
+        "Sometimes or often"
+      ],
+      "test_counts": [
+        13072,
+        2953,
+        2919
+      ],
+      "confusion": [
+        [
+          10620,
+          1612,
+          840
+        ],
+        [
+          1267,
+          1076,
+          610
+        ],
+        [
+          875,
+          692,
+          1352
+        ]
+      ],
+      "majority_label": "Never",
+      "majority_macro_f1": 0.27219723471597534,
+      "majority_accuracy": 0.6900337837837838,
+      "accuracy": 0.6887668918918919,
+      "macro_f1": 0.5448747772878809,
+      "macro_f1_interval": [
+        0.5364472125583849,
+        0.5532826313590541
+      ],
+      "classes": {
+        "Never": {
+          "precision": 0.8321579689703809,
+          "recall": 0.8124235006119951,
+          "f1-score": 0.8221723310366185,
+          "support": 13072.0
+        },
+        "Rarely": {
+          "precision": 0.3183431952662722,
+          "recall": 0.36437521164917036,
+          "f1-score": 0.33980735828201486,
+          "support": 2953.0
+        },
+        "Sometimes or often": {
+          "precision": 0.4825124910778016,
+          "recall": 0.4631723192874272,
+          "f1-score": 0.4726446425450096,
+          "support": 2919.0
+        }
+      },
+      "logistic": {
+        "cv_macro_f1": 0.5310659345523868,
+        "macro_f1": 0.5334563170047494,
+        "accuracy": 0.672825168918919,
+        "confusion": [
+          [
+            10305,
+            1795,
+            972
+          ],
+          [
+            1227,
+            1057,
+            669
+          ],
+          [
+            809,
+            726,
+            1384
+          ]
+        ]
+      }
+    },
+    "Q54": {
+      "labels": [
+        "Never",
+        "Rarely",
+        "Sometimes or often"
+      ],
+      "test_counts": [
+        10187,
+        3570,
+        5187
+      ],
+      "confusion": [
+        [
+          7576,
+          1404,
+          1207
+        ],
+        [
+          1230,
+          1204,
+          1136
+        ],
+        [
+          1011,
+          1048,
+          3128
+        ]
+      ],
+      "majority_label": "Never",
+      "majority_macro_f1": 0.23313079994965272,
+      "majority_accuracy": 0.5377428209459459,
+      "accuracy": 0.628589527027027,
+      "macro_f1": 0.5592221676480761,
+      "macro_f1_interval": [
+        0.5518827373781551,
+        0.5664254801179349
+      ],
+      "classes": {
+        "Never": {
+          "precision": 0.7717225221554447,
+          "recall": 0.7436929419848827,
+          "f1-score": 0.7574485102979404,
+          "support": 10187.0
+        },
+        "Rarely": {
+          "precision": 0.3293216630196937,
+          "recall": 0.33725490196078434,
+          "f1-score": 0.33324107389980623,
+          "support": 3570.0
+        },
+        "Sometimes or often": {
+          "precision": 0.5717419118991044,
+          "recall": 0.6030460767302872,
+          "f1-score": 0.5869769187464815,
+          "support": 5187.0
+        }
+      },
+      "logistic": {
+        "cv_macro_f1": 0.5501156368075932,
+        "macro_f1": 0.5506670250976734,
+        "accuracy": 0.6251583614864865,
+        "confusion": [
+          [
+            7923,
+            1393,
+            871
+          ],
+          [
+            1410,
+            1257,
+            903
+          ],
+          [
+            1274,
+            1250,
+            2663
+          ]
+        ]
+      }
+    },
+    "Q273": {
+      "labels": [
+        "Married or cohabiting",
+        "Divorced, separated or widowed",
+        "Single"
+      ],
+      "test_counts": [
+        12085,
+        2292,
+        4567
+      ],
+      "confusion": [
+        [
+          10911,
+          601,
+          573
+        ],
+        [
+          926,
+          1188,
+          178
+        ],
+        [
+          540,
+          210,
+          3817
+        ]
+      ],
+      "majority_label": "Married or cohabiting",
+      "majority_macro_f1": 0.2596495751286431,
+      "majority_accuracy": 0.6379328547297297,
+      "accuracy": 0.840160472972973,
+      "macro_f1": 0.760493836227431,
+      "macro_f1_interval": [
+        0.7528146028232165,
+        0.7682426307635274
+      ],
+      "classes": {
+        "Married or cohabiting": {
+          "precision": 0.8815544962430314,
+          "recall": 0.9028547786512205,
+          "f1-score": 0.8920775079715477,
+          "support": 12085.0
+        },
+        "Divorced, separated or widowed": {
+          "precision": 0.5942971485742872,
+          "recall": 0.518324607329843,
+          "f1-score": 0.5537170822652062,
+          "support": 2292.0
+        },
+        "Single": {
+          "precision": 0.8355954465849387,
+          "recall": 0.835778410335012,
+          "f1-score": 0.8356869184455391,
+          "support": 4567.0
+        }
+      },
+      "logistic": {
+        "cv_macro_f1": 0.686089699152056,
+        "macro_f1": 0.6815939951976464,
+        "accuracy": 0.763988597972973,
+        "confusion": [
+          [
+            9688,
+            1305,
+            1092
+          ],
+          [
+            1074,
+            1080,
+            138
+          ],
+          [
+            623,
+            239,
+            3705
+          ]
+        ]
+      }
+    },
+    "Q279": {
+      "labels": [
+        "Paid employment",
+        "Retired or pensioned",
+        "Other reported status"
+      ],
+      "test_counts": [
+        11240,
+        2381,
+        5323
+      ],
+      "confusion": [
+        [
+          8978,
+          384,
+          1878
+        ],
+        [
+          428,
+          1811,
+          142
+        ],
+        [
+          1581,
+          168,
+          3574
+        ]
+      ],
+      "majority_label": "Paid employment",
+      "majority_macro_f1": 0.2482551462143299,
+      "majority_accuracy": 0.5933277027027027,
+      "accuracy": 0.7581820101351351,
+      "macro_f1": 0.7420318904977815,
+      "macro_f1_interval": [
+        0.7352775203688059,
+        0.7489774008118575
+      ],
+      "classes": {
+        "Paid employment": {
+          "precision": 0.8171475379994539,
+          "recall": 0.7987544483985766,
+          "f1-score": 0.8078463130426958,
+          "support": 11240.0
+        },
+        "Retired or pensioned": {
+          "precision": 0.766398645789251,
+          "recall": 0.7606047879042419,
+          "f1-score": 0.7634907251264755,
+          "support": 2381.0
+        },
+        "Other reported status": {
+          "precision": 0.638898820164462,
+          "recall": 0.6714258876573361,
+          "f1-score": 0.6547586333241733,
+          "support": 5323.0
+        }
+      },
+      "logistic": {
+        "cv_macro_f1": 0.7095548907865109,
+        "macro_f1": 0.7147154536270257,
+        "accuracy": 0.7341638513513513,
+        "confusion": [
+          [
+            8935,
+            348,
+            1957
+          ],
+          [
+            496,
+            1714,
+            171
+          ],
+          [
+            1898,
+            166,
+            3259
+          ]
+        ]
+      }
+    },
+    "Q51_binary": {
+      "labels": [
+        "Never",
+        "Any food shortage"
+      ],
+      "test_counts": [
+        13072,
+        5872
+      ],
+      "confusion": [
+        [
+          10744,
+          2328
+        ],
+        [
+          2149,
+          3723
+        ]
+      ],
+      "majority_label": "Never",
+      "majority_macro_f1": 0.408295852073963,
+      "majority_accuracy": 0.6900337837837838,
+      "accuracy": 0.763671875,
+      "macro_f1": 0.7260414187002197,
+      "macro_f1_interval": [
+        0.7190865857862865,
+        0.7329849812742055
+      ],
+      "classes": {
+        "Never": {
+          "precision": 0.8333204064220895,
+          "recall": 0.8219094247246022,
+          "f1-score": 0.8275755825149239,
+          "support": 13072.0
+        },
+        "Any food shortage": {
+          "precision": 0.6152702032721864,
+          "recall": 0.6340258855585831,
+          "f1-score": 0.6245072548855154,
+          "support": 5872.0
+        }
+      },
+      "logistic": {
+        "cv_macro_f1": 0.7177939319916284,
+        "macro_f1": 0.7201367223473301,
+        "accuracy": 0.7611380912162162,
+        "confusion": [
+          [
+            10835,
+            2237
+          ],
+          [
+            2288,
+            3584
+          ]
+        ]
+      }
+    }
+  },
+  "winner_train_age_counts": {
+    "Under 30": [
+      6682,
+      453,
+      11857
+    ],
+    "30\u201344": [
+      17874,
+      1687,
+      3675
+    ],
+    "45\u201359": [
+      14413,
+      2815,
+      1640
+    ],
+    "60+": [
+      9262,
+      4373,
+      863
+    ]
+  },
+  "unknown_train_age_n": 347
+}
