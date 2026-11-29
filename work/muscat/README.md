@@ -1,4 +1,8 @@
-# Matthias Muscat · Q51 food shortage data
+# Matthias Muscat · Applied Machine Learning
+
+**Q279 employment-status assignment.** [Read the written report (PDF)](q279_employment/Q279_Employment_Report.pdf) · [Open the study folder with the editable report, notebook, figures and results](q279_employment/)
+
+## Q51 food shortage data
 
 [Get the Wave 7 v6.0 source from WVS](https://doi.org/10.14281/18241.24) · [Rebuild the private four-category CSV](#rebuild-the-csv)
 

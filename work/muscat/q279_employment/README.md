@@ -4,7 +4,20 @@ Matthias Muscat · ICS5110 Applied Machine Learning · 29 November 2026
 
 **Multinomial logistic regression had the highest five-fold macro-F1 (0.7109) and test macro-F1 (0.7155).** It classified 73.52% of 19,195 held-out respondents correctly. Linear SVM and linear regression also cleared Matthias’s target of 0.70 test macro-F1.
 
-[Nine assignment figures in one PDF](results/Q279_figures.pdf) · [Executed comparison notebook](Q279_comparison.ipynb) · [All test metrics and confusion counts](results/metrics.json)
+## Study files
+
+| File | What it contains |
+|---|---|
+| [Written report (PDF)](Q279_Employment_Report.pdf) · [Editable report (Word)](Q279_Employment_Report.docx) | Six pages covering the data, three outputs, modelling decisions, results, errors and limits of the comparison. |
+| [Nine assignment figures in one PDF](results/Q279_figures.pdf) · [Individual figures and tables](results/) | Cohort and age patterns, model comparison, input importance, errors for each method and cluster composition. |
+| [Executed comparison notebook](Q279_comparison.ipynb) | Tables and figures from the completed run. |
+| [Cleaning code](dataset.py) · [Cleaning record](results/cleaning.json) | Eligibility, 12 inputs, three-class mapping, split assignments and the cleaned CSV checksum. |
+| [Five methods](methods.py) · [Validation](validate_methods.py) · [Test evaluation](evaluate_methods.py) · [Verification](verify.py) | Code to fit, select and check each model. |
+| [Validation results](results/selection.json) · [Test results](results/metrics.json) | Settings, model scores, confusion counts and uncertainty intervals. |
+
+The private companion, `Q279_private_companion.zip`, contains the cleaned respondent CSV and the five fitted models. Extract it in this study folder to populate `private/`. The cleaning and training commands below also rebuild both files from the approved survey.
+
+**Rechecked on 29 November 2026.** A fresh run from the original survey reproduced the cleaned CSV, notebook outputs, all aggregate tables and all nine figure pages. The five refitted models matched all 95,975 original test predictions. All seven existing member tests passed.
 
 ## Five methods on the same respondents
 
