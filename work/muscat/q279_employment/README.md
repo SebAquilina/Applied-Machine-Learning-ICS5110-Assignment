@@ -2,18 +2,19 @@
 
 Matthias Muscat · ICS5110 Applied Machine Learning · 29 November 2026
 
-**Multinomial logistic regression had the highest five-fold macro-F1 (0.7109) and test macro-F1 (0.7155).** It classified 73.52% of 19,195 held-out respondents correctly. Linear SVM and linear regression also cleared Matthias’s target of 0.70 test macro-F1.
+**Multinomial logistic regression had the highest five-fold macro-F1 (0.7109) and test macro-F1 (0.7155).** It classified 73.52% of 19,195 held-out respondents correctly. In a follow-up scenario with a three-unit cost for missing an other-status respondent, linear SVM had the lowest total cost.
 
 ## Study files
 
 | File | What it contains |
 |---|---|
-| [Written report (PDF)](Q279_Employment_Report.pdf) · [Editable report (Word)](Q279_Employment_Report.docx) | Six pages covering the data, three outputs, modelling decisions, results, errors and limits of the comparison. |
+| [Written report (PDF)](Q279_Employment_Report.pdf) · [Editable report (Word)](Q279_Employment_Report.docx) | Six-page student report on the research question, predictor choices, evaluation, subgroup errors, costs and recommendation. |
 | [Nine assignment figures in one PDF](results/Q279_figures.pdf) · [Individual figures and tables](results/) | Cohort and age patterns, model comparison, input importance, errors for each method and cluster composition. |
 | [Executed comparison notebook](Q279_comparison.ipynb) | Tables and figures from the completed run. |
 | [Cleaning code](dataset.py) · [Cleaning record](results/cleaning.json) | Eligibility, 12 inputs, three-class mapping, split assignments and the cleaned CSV checksum. |
 | [Five methods](methods.py) · [Validation](validate_methods.py) · [Test evaluation](evaluate_methods.py) · [Verification](verify.py) | Code to fit, select and check each model. |
 | [Validation results](results/selection.json) · [Test results](results/metrics.json) | Settings, model scores, confusion counts and uncertainty intervals. |
+| [Decision analysis](decision_analysis.py) · [Decision and subgroup results](results/decision_analysis.json) | Class factors, review costs, survey weights, a confident error and checks by age and country. |
 
 The private companion, `Q279_private_companion.zip`, contains the cleaned respondent CSV and the five fitted models. Extract it in this study folder to populate `private/`. The cleaning and training commands below also rebuild both files from the approved survey.
 
@@ -30,9 +31,15 @@ The private companion, `Q279_private_companion.zip`, contains the cleaned respon
 | K-means | 36 clusters mapped to the three outputs | 0.4862 | 0.4972 | 56.09% |
 | Always predict paid employment | Most frequent training class | — | 0.2482 | 59.30% |
 
-The test difference between the validation winner and runner-up was 0.0036 macro-F1. A paired 95% bootstrap interval for logistic regression minus SVM was +0.0001 to +0.0070. This is a small lead within participating survey samples. Respondents from earlier experiments appear in this test set, and the evaluation does not establish performance in a new country or wave. The least-squares point estimate cleared 0.70, but its test interval (0.6984–0.7125) crossed the goal.
+The test difference between the validation winner and runner-up was 0.0036 macro-F1. A paired 95% bootstrap interval for logistic regression minus SVM was +0.0001 to +0.0070. This is a small lead within participating survey samples. Respondents from earlier experiments appear in this test set, and the evaluation does not establish performance in a new country or wave. The linear regression test interval was 0.6984–0.7125.
 
 ![Five-method comparison with uncertainty intervals and accuracy](results/comparison.png)
+
+## What difference does the decision make?
+
+The main comparison gives each employment class equal weight when calculating macro-F1. In a different use case, a survey team might invite respondents who appear to belong to the other-status class. With one unit per error, logistic regression made 5,082 errors and SVM made 5,214. Counting a missed other-status case as three units and all other errors as one gave SVM the lowest total cost, 9,126, compared with 9,242 for logistic regression. These costs are illustrative.
+
+Changing the other-status score factor from 1 to 2 for logistic regression found 492 additional true other-status respondents aged 18–34 and produced 654 extra false invitations in that age group. The same calculation for all five methods, the survey-weight sensitivity check and the anonymised confident error are in the [written report](Q279_Employment_Report.pdf) and [supporting results](results/decision_analysis.json).
 
 ## What explains the performance differences?
 
@@ -83,6 +90,7 @@ After building the cleaned CSV, run the following commands from the member exper
 python explore.py
 python validate_methods.py
 python evaluate_methods.py
+python decision_analysis.py
 python figures.py
 python verify.py
 python predict.py ../three_class/expanded_models/fictional_input.csv --method all

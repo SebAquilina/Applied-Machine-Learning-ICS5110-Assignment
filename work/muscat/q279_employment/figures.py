@@ -76,7 +76,6 @@ def comparison(selection, metrics):
         left.scatter(m["macro_f1"], y+.10, s=50, color=COLORS[2], zorder=3)
         left.scatter(cv, y-.14, s=30, marker="D", color=COLORS[0])
         left.text(hi+.008, y+.06, f"{m['macro_f1']:.3f}", fontsize=9, color=TEXT)
-    left.axvline(.70,color=COLORS[1],ls="--",lw=1)
     left.set(xlim=(.40,.79), ylim=(-.6,4.6), yticks=ypos, yticklabels=[NAMES[k] for k in families],
              xlabel="Macro-F1", title="Class-balanced performance")
     style(left,"x")
@@ -90,11 +89,10 @@ def comparison(selection, metrics):
     style(right,"x")
     left.scatter([],[],marker="D",s=28,color=COLORS[0],label="Validation mean")
     left.plot([],[],marker="o",color=COLORS[2],label="Test score and 95% interval")
-    left.plot([],[],ls="--",color=COLORS[1],label="0.70 macro-F1 goal")
     right.plot([],[],ls=":",color=GRAY,label="Majority accuracy")
     h,l=left.get_legend_handles_labels()
     hh,ll=right.get_legend_handles_labels()
-    fig.legend(h+hh,l+ll,ncol=4,loc="lower center",bbox_to_anchor=(.51,.10),frameon=False,fontsize=9)
+    fig.legend(h+hh,l+ll,ncol=3,loc="lower center",bbox_to_anchor=(.51,.10),frameon=False,fontsize=9)
     footer(fig,f"Always predicting paid work scores {metrics['majority']['macro_f1']:.3f} macro-F1. Intervals use 5,000 bootstrap draws within actual class.")
     return fig
 
