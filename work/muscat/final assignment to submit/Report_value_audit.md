@@ -21,6 +21,8 @@ The title page is dated **29 November 2026**. **Q279** is the survey question nu
 | K-means | 10,766 / 19,195 | 49.7% | 56.1% |
 | Always choose paid work | 11,382 / 19,195 | 24.8% | 59.3% |
 
+The paragraph below Figure 1 gives the K-means scores to two decimal places. Its 10,766 correct predictions out of 19,195 give **56.09%** accuracy. The mean F1 across its three classes is **49.72%**. [Test confusion matrix and class scores](results/metrics.json)
+
 ## Page 2 · Survey, classes and split
 
 Wave **7**, release **6.0.0**, is the [WVS cross-national file](https://doi.org/10.14281/18241.24). **Q279** is the respondent’s own employment status. Its **eight** answer codes are on [questionnaire page 20](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf#page=20). The report date is **29 November 2026**. **ICS5110** identifies the course. The footer references Question **279** on every page. Page numbers **1–6** and figure numbers **1–4** identify locations in the report.
@@ -44,7 +46,7 @@ Exact counts by original answer and split: [results/answer_counts.csv](results/a
 | Q288 · Q50 · Q270 · Q274 | Household income group · financial satisfaction · household size · number of children |
 | B_COUNTRY_ALPHA · N_REGION_ISO · H_URBRURAL · G_TOWNSIZE | Country · region within country · urban/rural setting · town size. These are the four location inputs. |
 
-The allowlist has **12** entries. The **five** training folds each fit preprocessing on their training part. A genuine **zero** stays zero (for example, Q274). Category frequency threshold **20** and **six** age-spline knots for the **three** linear methods are settings in the implementation. [scripts/dataset.py](scripts/dataset.py) · [scripts/methods.py](scripts/methods.py) · [scripts/validate_methods.py](scripts/validate_methods.py) · [Survey questionnaire](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf)
+The allowlist has **12** entries. The **five** training folds each fit preprocessing on their training part. Cleaning preserves **zero** children (Q274) as a valid answer. The models then standardise this numeric field using the training data. Category frequency threshold **20** and **six** age-spline knots for the **three** linear methods are settings in the implementation. [scripts/dataset.py](scripts/dataset.py) · [scripts/methods.py](scripts/methods.py) · [scripts/validate_methods.py](scripts/validate_methods.py) · [Survey questionnaire](https://www.worldvaluessurvey.org/docs/EVS_WVS_Joint_v1_0_0_bq_WVS7.pdf)
 
 ## Page 3 · Why performance differed
 
@@ -59,6 +61,8 @@ The allowlist has **12** entries. The **five** training folds each fit preproces
 | K-means | 7,544/11,382 = 66.3% | 1,768/2,414 = 73.2% | 1,454/5,399 = 26.9% |
 
 The current Word and PDF compare positive predictions as well as recall. Of all other-status predictions, logistic regression was correct in 3,319 of 5,455 cases (60.8%) and SVM in 3,443 of 5,852 (58.8%). These denominators are the other-status column sums of their [test confusion matrices](results/metrics.json). The first three splits of the fitted [decision tree](models/Q279_predictors.joblib) use age. Every row of the [36-cluster training counts](results/clusters.csv) contains all three classes.
+
+Page 3 compares the two methods whose accuracy was closest. Linear regression correctly classified 13,983 of 19,195 respondents (**72.85%**). Linear SVM correctly classified 13,981 (**72.84%**). [Test confusion matrices](results/metrics.json)
 
 **Age.** In training, 51/11,051 = 0.46% under age **25** were retired, confirming **fewer than 1%**. At age **75 or over**, the count is 2,264/2,848 = 79.5%. [results/training_age.csv](results/training_age.csv)
 
