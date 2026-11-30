@@ -199,3 +199,7 @@ Matthias requested a separate [Q279 submission folder](final%20assignment%20to%2
 ## 30 November 2026 · Group target and configuration handoff
 
 Matthias requested repository-wide alignment with the group’s Q279 decision. The [active protocol](final%20assignment%20to%20submit/Project_configuration.md) records the three class mappings, twelve inputs, split, five training settings, class factors and evaluation. The current numbered notebook covers Q279 logistic regression. The original Q51 notebook and earlier studies remain accessible as historical work. The group Word report is the source for aligning the PDF and its generator. The [coordination thread](https://github.com/SebAquilina/Applied-Machine-Learning-ICS5110-Assignment/issues/3#issuecomment-7263008841) records the team handoff.
+
+## 30 November 2026 · Technique notebooks in the submission package
+
+The group requested one notebook per algorithm with no individual attribution. The [technical package](final%20assignment%20to%20submit/Q279_technical_package.zip) includes five method notebooks, the comparison, report, figures, public fitted predictors and rebuild scripts. Each notebook loads the shared evidence, makes an example prediction and can refit its method from the approved survey. The [session record](https://github.com/SebAquilina/Applied-Machine-Learning-ICS5110-Assignment/issues/3#issuecomment-7288652143) describes the packaging and verification task.

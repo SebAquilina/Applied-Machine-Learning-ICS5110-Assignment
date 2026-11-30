@@ -11,10 +11,15 @@ This is the Q279 submission folder. Read the [current project configuration and 
 | Four figures used in the report | [Report figures](report_figures/) |
 | Nine assignment figures, individual images and aggregate tables | [Figure booklet](results/Q279_figures.pdf) · [Results and charts](results/) |
 | Interactive two-model comparison | [Standalone dashboard](Q279_dashboard.html). Download the HTML and open it in a browser. |
-| Executed analysis | [Comparison notebook](Q279_comparison.ipynb) |
+| Executed comparison | [Comparison notebook](Q279_comparison.ipynb) |
+| Five technique notebooks | [Linear SVM](techniques/linear_svm.ipynb) · [Linear regression](techniques/linear_regression.ipynb) · [Logistic regression](techniques/logistic_regression.ipynb) · [Decision tree](techniques/decision_tree.ipynb) · [K-means](techniques/kmeans.ipynb) |
 | Data cleaning, fitting, prediction and plot generation | [Scripts](scripts/) · [Exact package versions](requirements.txt) |
 | Five ready-to-use predictors | [Fitted models](models/Q279_predictors.joblib) |
 | Checks, sources and contribution record | [Verification](Verification.md) |
+
+## Download the study
+
+[Download the Q279 technical package from GitHub](https://github.com/SebAquilina/Applied-Machine-Learning-ICS5110-Assignment/raw/refs/heads/member/muscat/work/muscat/final%20assignment%20to%20submit/Q279_technical_package.zip). Extract the ZIP before opening a notebook. It contains the report, five technique notebooks, comparison notebook, scripts, fitted predictors, dashboard, figures and aggregate results. The notebooks run with the saved evidence. Each also has an optional training step for use with the approved survey data. To rebuild the technical ZIP after changing the study, run `python scripts/package_study.py`.
 
 ## Predict from new inputs
 
