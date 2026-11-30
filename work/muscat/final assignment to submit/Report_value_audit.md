@@ -36,6 +36,8 @@ Wave **7**, release **6.0.0**, is the [WVS cross-national file](https://doi.org/
 
 Exact counts by original answer and split: [results/answer_counts.csv](results/answer_counts.csv). Training uses fold 0–4. The test fold is −1. Of eligible Q279 respondents, **417** lacked a valid answer to the earlier splitting question, Q51. Cross-tabulating this condition with the split gives **333** train and **84** test. [scripts/dataset.py](scripts/dataset.py) · [scripts/check_values.py](scripts/check_values.py)
 
+**Exploratory overlap.** Of the 19,195 final test respondents, **18,944 (98.7%)** had been test respondents in the earlier question comparison. We reconstructed the earlier common cohort and matched the source row numbers with the final test assignments. Training-fold scores selected the final settings. A different survey wave would provide a more independent evaluation. [Earlier cohort definition](https://github.com/SebAquilina/Applied-Machine-Learning-ICS5110-Assignment/blob/3f444befa9c13411925ee53debae832cc2a3ec35/work/muscat/alternative_questions/questions.py) · [Earlier cohort fingerprint](https://github.com/SebAquilina/Applied-Machine-Learning-ICS5110-Assignment/blob/3f444befa9c13411925ee53debae832cc2a3ec35/work/muscat/alternative_questions/results/selection.json)
+
 | Input identifiers | Meaning and check |
 | --- | --- |
 | Q262 · Q275 · Q47 · Q260 | Age · respondent education · health · sex |
@@ -68,7 +70,7 @@ The current Word and PDF compare positive predictions as well as recall. Of all 
 | Linear SVM · Age | 27.4333, 27.8311, 27.8193 | 27.69 |
 | Logistic regression · Country and region | 10.7368, 10.2249, 9.7799 | 10.25 |
 
-**Validation settings.** Tree depth **4 → 14** gave **67.11% → 68.66%** average validation macro-F1. K-means cluster count **3 → 36** gave **36.87% → 48.62%**. These are the five-fold means for the respective candidates. Linear regression ranked **third** by test macro-F1. Logistic regression outputs **three** class probabilities. [results/selection.json](results/selection.json) · [results/metrics.json](results/metrics.json) · [scripts/methods.py](scripts/methods.py)
+**Validation settings.** Tree depth **4 → 14** gave **67.11% → 68.66%** average validation macro-F1. K-means cluster count **3 → 36** gave **36.87% → 48.62%**. Each value is the five-fold mean for that candidate with its own selected class-score multipliers. Linear regression ranked **third** by test macro-F1. Logistic regression outputs **three** class probabilities. [results/selection.json](results/selection.json) · [results/metrics.json](results/metrics.json) · [scripts/methods.py](scripts/methods.py)
 
 **Clusters.** Applying the selected factors to the fitted cluster class shares assigned **6 of 36** clusters to other status. On test, K-means identified 1,454/5,399 = 26.9% of that class. [results/clusters.csv](results/clusters.csv) · [results/selection.json](results/selection.json) · [results/metrics.json](results/metrics.json)
 
