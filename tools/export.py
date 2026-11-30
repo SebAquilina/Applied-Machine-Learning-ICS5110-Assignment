@@ -4,6 +4,8 @@ import argparse
 import re
 from zipfile import ZipFile, ZIP_DEFLATED
 
+from sync_q279 import TECHNIQUES
+
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("group", help="two-digit group number")
@@ -20,19 +22,15 @@ paths = [
     "06_admin/contribution_statement.pdf", "06_admin/excerpt_consent.pdf",
 ]
 errors = []
-for prefix, surname in enumerate(("aquilina", "buttigieg", "muscat", "spiteri", "spiteri"), 1):
-    matches = list((root / "03_code").glob(f"{prefix:02}_*_{surname}.ipynb"))
-    if len(matches) != 1:
-        errors.append(f"Expected one technique notebook for {prefix:02}_*_{surname}")
-for file in sorted((root / "03_code").glob("*.ipynb")):
-    if re.fullmatch(r"0[1-5]_.+_.+\.ipynb", file.name):
-        paths.append(file.relative_to(root).as_posix())
 # Include the public Q279 study at the same relative location used by the notebooks.
 study = Path("work/muscat/final assignment to submit")
 for study_file in ("README.md", "Project_configuration.md", "Report_value_audit.md", "Verification.md",
              "Q279_Employment_Report.docx", "Q279_Employment_Report.pdf", "Q279_comparison.ipynb",
              "Q279_dashboard.html", "example_input.csv", "requirements.txt", "models/Q279_predictors.joblib"):
     paths.append((study / study_file).as_posix())
+for method in TECHNIQUES:
+    paths.append(f"03_code/{method}.ipynb")
+    paths.append((study / "techniques" / f"{method}.ipynb").as_posix())
 for pattern in ("scripts/*.py", "report_figures/*.png", "results/*.png", "results/Q279_figures.pdf",
                 "results/*.json", "results/answer_counts.csv", "results/clusters.csv", "results/missingness.csv",
                 "results/original_answer_errors.csv", "results/permutation.csv", "results/training_age.csv"):

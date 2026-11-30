@@ -1,6 +1,7 @@
 """Refresh shared entry points from the published Q279 study."""
 import argparse
 import json
+import posixpath
 from pathlib import Path
 import re
 
@@ -8,14 +9,17 @@ ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "work/muscat/final assignment to submit"
 
 
-def comparison_notebook():
-    data = json.loads((STUDY / "Q279_comparison.ipynb").read_text())
+TECHNIQUES = ("linear_svm", "linear_regression", "logistic_regression", "decision_tree", "kmeans")
+
+
+def shared_notebook(source):
+    data = json.loads((STUDY / source).read_text())
     prefix = "../work/muscat/final%20assignment%20to%20submit/"
     for cell in data["cells"]:
         if cell["cell_type"] == "markdown":
             cell["source"] = [
                 re.sub(r"(\]\()(?!https?://|#)([^)]+)(\))",
-                       lambda match: match[1] + prefix + match[2] + match[3], line)
+                       lambda match: match[1] + prefix + posixpath.normpath(posixpath.join(source.parent.as_posix(), match[2])) + match[3], line)
                 for line in cell["source"]
             ]
     return (json.dumps(data, ensure_ascii=False, indent=1) + "\n").encode()
@@ -28,8 +32,10 @@ def main():
     expected = {
         "03_code/dashboard/index.html": (STUDY / "Q279_dashboard.html").read_bytes(),
         "03_code/requirements.txt": (STUDY / "requirements.txt").read_bytes(),
-        "03_code/09_comparison.ipynb": comparison_notebook(),
+        "03_code/09_comparison.ipynb": shared_notebook(Path("Q279_comparison.ipynb")),
     }
+    for method in TECHNIQUES:
+        expected[f"03_code/{method}.ipynb"] = shared_notebook(Path("techniques") / f"{method}.ipynb")
     stale = []
     for relative, contents in expected.items():
         path = ROOT / relative
