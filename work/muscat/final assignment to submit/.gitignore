@@ -1,0 +1,4 @@
+private/
+data/*.csv
+__pycache__/
+*.tmp
