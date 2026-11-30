@@ -1,5 +1,7 @@
 # Predicting food shortages with boosted trees
 
+**Historical study.** For the active group target, model configuration and submission, use the [Q279 submission folder](../../final%20assignment%20to%20submit/).
+
 Histogram gradient-boosted trees achieved the highest macro-F1 among the methods tested for Matthias’s three-class Q51 experiment. On the same 19,341 test respondents, macro-F1 rose from **0.432 to 0.470** and accuracy from **55.12% to 60.44%**. The trees identified more “rarely” answers but missed more recurring shortages than the original logistic model. This matters if the predictions determine who receives a follow-up.
 
 [Executed notebook with a single-input example](boosted_trees.ipynb) · [Full metrics](results/metrics.json) · [Original logistic regression](../README.md)

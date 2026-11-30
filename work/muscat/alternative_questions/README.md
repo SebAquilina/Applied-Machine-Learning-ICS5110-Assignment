@@ -1,5 +1,7 @@
 # Which WVS questions reach 0.70 macro-F1?
 
+**Historical study.** For the active group target, model configuration and submission, use the [Q279 submission folder](../final%20assignment%20to%20submit/).
+
 Matthias Muscat · ICS5110 Applied Machine Learning · 29 November 2026
 
 **For a new three-class question using Matthias's logistic regression technique, choose Q279 employment status.** It reached 0.715 macro-F1 with logistic regression and 0.742 with LightGBM. For the existing food topic, asking whether the household experienced **any shortage** reached 0.720 and 0.726 respectively with two outputs. The strongest three-class result overall was Q273 marital status using LightGBM (0.760). These are different survey outcomes. The team can review whether a new target fits its research question before changing its shared protocol.

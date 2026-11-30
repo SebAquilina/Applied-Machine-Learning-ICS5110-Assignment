@@ -1,5 +1,7 @@
 # Food shortages with three output classes
 
+**Historical study.** For the active group target, model configuration and submission, use the [Q279 submission folder](../final%20assignment%20to%20submit/).
+
 Matthias Muscat · ICS5110 Applied Machine Learning · 28 November 2026
 
 Refitting multinomial logistic regression to predict **never**, **rarely** and **sometimes or often** gave macro-F1 of **0.432** on 19,341 test respondents. Simply merging the old model’s predicted labels gave **0.426** on the same people. Combining the two recurring-shortage answers fits a use case where they trigger the same follow-up. It sacrifices the ability to identify “often” separately. The team has yet to adopt a common target.

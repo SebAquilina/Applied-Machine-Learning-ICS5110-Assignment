@@ -1,5 +1,7 @@
 # Predicting how often a family went without enough food
 
+**Historical study.** For the active group target, model configuration and submission, use the [Q279 submission folder](../../final%20assignment%20to%20submit/).
+
 Matthias Muscat · ICS5110 · World Values Survey Wave 7, Q51
 
 The logistic regression correctly predicted the reported answer for **9,525 of 19,341** held-out respondents. It improved on always guessing “never” when all four answers counted equally. It struggled particularly with “sometimes”. Of the 2,187 people who gave that answer, it predicted “often” for 909 and “sometimes” for 351.
@@ -49,4 +51,4 @@ The 0.65 cutoff reduced false alarms but missed 74.1% of recurring cases overall
 
 Open the notebook to see the executed cells and the results. To rerun it, follow the member guide to obtain or rebuild the private CSV and select **Run All**. Other techniques can use the same respondents, folds and measures for a direct comparison.
 
-[Executed notebook](../../../../03_code/03_logistic_regression_muscat.ipynb) · [All scores, counts and split fingerprints](metrics.json) · [Fitted model parameters](model.json) · [Private data access and rebuild](../../README.md) · [Experiment log](../../log.md)
+[Executed notebook](../../archive/03_logistic_regression_muscat.ipynb) · [All scores, counts and split fingerprints](metrics.json) · [Fitted model parameters](model.json) · [Private data access and rebuild](../../README.md) · [Experiment log](../../log.md)

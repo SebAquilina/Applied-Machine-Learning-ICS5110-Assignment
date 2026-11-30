@@ -1,5 +1,7 @@
 # Can a two-stage model distinguish rare from recurring food shortages?
 
+**Historical study.** For the active group target, model configuration and submission, use the [Q279 submission folder](../../final%20assignment%20to%20submit/).
+
 Matthias Muscat · ICS5110 Applied Machine Learning · 29 November 2026
 
 The highest-scoring model combines the previous CatBoost–LightGBM ensemble (75%) with a two-stage LightGBM model (25%). It predicts one Q51 answer per respondent: **never**, **rarely** or **sometimes or often**. It reached **0.5752 macro-F1** and **71.57% accuracy**. The estimated gain over the previous ensemble was 0.0010 macro-F1, with a paired 95% interval from −0.0020 to +0.0041. The two models performed similarly on this test. The 0.70 goal was reached for accuracy alone.

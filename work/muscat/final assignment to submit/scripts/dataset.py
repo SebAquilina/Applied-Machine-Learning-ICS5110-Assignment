@@ -9,7 +9,10 @@ import pandas as pd
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
 HERE = Path(__file__).resolve().parent.parent
-RAW = Path(os.environ.get("WVS_RAW_CSV", HERE / "data/WVS_Cross-National_Wave_7_csv_v6_0.csv"))
+RAW_NAME = "WVS_Cross-National_Wave_7_csv_v6_0.csv"
+local_raw = HERE / "data" / RAW_NAME
+shared_raw = next((p / "04_data" / "raw" / RAW_NAME for p in HERE.parents if (p / "04_data").is_dir()), local_raw)
+RAW = Path(os.environ.get("WVS_RAW_CSV", local_raw if local_raw.is_file() else shared_raw))
 RAW_SHA = "593a18671f9edd4d53d1e0cf2101c8f5a34b159c5bed9da4de9bd07bc8d56cd4"
 CATEGORICAL = ["B_COUNTRY_ALPHA", "N_REGION_ISO", "H_URBRURAL", "Q260"]
 NUMERIC = ["Q262", "Q275", "Q288", "Q50", "Q47", "Q270", "Q274", "G_TOWNSIZE"]

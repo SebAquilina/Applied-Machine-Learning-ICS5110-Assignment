@@ -1,5 +1,7 @@
 # Testing the 0.70 target for food shortage classification
 
+**Historical study.** For the active group target, model configuration and submission, use the [Q279 submission folder](../../final%20assignment%20to%20submit/).
+
 Matthias Muscat · ICS5110 · World Values Survey Wave 7, Q51
 
 The selected ensemble combined CatBoost, depth 7 (550 rounds) and LightGBM, 15 leaves (450 rounds). It achieved **0.574 macro-F1** and **71.45% accuracy** on 19,341 test respondents. The target was 0.70 macro-F1. The gap was 0.126. The original 18-input boosted trees scored 0.470. The new experiment adds household and geographic information as well as changing the estimator, so the improvement includes both changes.

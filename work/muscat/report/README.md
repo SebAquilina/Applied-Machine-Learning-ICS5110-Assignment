@@ -1,5 +1,7 @@
 # Data preparation for reported food shortages
 
+**Historical study.** For the active group target, model configuration and submission, use the [Q279 submission folder](../final%20assignment%20to%20submit/).
+
 [Download the editable Word section with both figures](Q51_data_preparation.docx?raw=1)
 
 These figures accompany Section 3, Data Preparation. Both use the 96,704 respondents who answered World Values Survey question Q51. The percentages describe the pooled, unweighted sample.

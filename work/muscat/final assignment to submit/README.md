@@ -1,8 +1,8 @@
 # Predicting employment status from the World Values Survey
 
-The group selected Q279 as its research question. This folder contains the five-method comparison, prepared by Matthias Muscat for ICS5110 Applied Machine Learning. All methods use the same twelve background fields, three outputs and test respondents.
+The group selected Q279 as its research question. This folder contains the five-method comparison, for the ICS5110 Applied Machine Learning group assignment. All methods use the same twelve background fields, three outputs and test respondents.
 
-This is the Q279 submission folder. The [page-by-page value and graph audit](Report_value_audit.md) gives the source of each reported number.
+This is the Q279 submission folder. Read the [current project configuration and agent handoff](Project_configuration.md) before starting a new analysis. The [page-by-page value and graph audit](Report_value_audit.md) gives the source of each reported number.
 
 **Start with the [six-page report](Q279_Employment_Report.pdf) or the [editable Word copy](Q279_Employment_Report.docx).** Logistic regression led on the main comparison with 71.55% test macro-F1 and 73.52% accuracy. Linear SVM had the lowest cost in the illustrative follow-up scenario.
 
@@ -29,7 +29,7 @@ To predict for another file, supply a CSV with the same twelve raw WVS column na
 
 ## Reproduce the study
 
-Obtain the approved WVS Wave 7 cross-national v6.0 CSV and place it at `data/WVS_Cross-National_Wave_7_csv_v6_0.csv`, or point the `WVS_RAW_CSV` environment variable to your existing copy. The cleaning script checks the source file's SHA-256. It writes the cleaned survey table to `private/Q279_clean.csv`. [Survey release](https://doi.org/10.14281/18241.24) · [Conditions of use](https://www.worldvaluessurvey.org/AJDownloadLicense.jsp)
+Obtain the approved WVS Wave 7 cross-national v6.0 CSV and place it in the repository’s `04_data/raw/` directory. A standalone copy can use `data/WVS_Cross-National_Wave_7_csv_v6_0.csv` inside this folder. You can also point the `WVS_RAW_CSV` environment variable to your existing copy. The cleaning script checks the source file's SHA-256. It writes the cleaned survey table to `private/Q279_clean.csv`. [Survey release](https://doi.org/10.14281/18241.24) · [Conditions of use](https://www.worldvaluessurvey.org/AJDownloadLicense.jsp)
 
 From this folder, set `rebuild = True` in the first cell of the notebook and run all cells. To run the same stages in a terminal, use the commands below.
 

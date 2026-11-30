@@ -56,6 +56,8 @@ The allowlist has **12** entries. The **five** training folds each fit preproces
 | Decision tree | 8,880/11,382 = 78.0% | 1,773/2,414 = 73.4% | 3,189/5,399 = 59.1% |
 | K-means | 7,544/11,382 = 66.3% | 1,768/2,414 = 73.2% | 1,454/5,399 = 26.9% |
 
+The current Word and PDF compare positive predictions as well as recall. Of all other-status predictions, logistic regression was correct in 3,319 of 5,455 cases (60.8%) and SVM in 3,443 of 5,852 (58.8%). These denominators are the other-status column sums of their [test confusion matrices](results/metrics.json). The first three splits of the fitted [decision tree](models/Q279_predictors.joblib) use age. Every row of the [36-cluster training counts](results/clusters.csv) contains all three classes.
+
 **Age.** In training, 51/11,051 = 0.46% under age **25** were retired, confirming **fewer than 1%**. At age **75 or over**, the count is 2,264/2,848 = 79.5%. [results/training_age.csv](results/training_age.csv)
 
 **Shuffles.** Each number is the original test macro-F1 minus the score after shuffling the specified field(s), averaged over three permutations. Country and region were shuffled together. [results/permutation.csv](results/permutation.csv) · [scripts/evaluate_methods.py](scripts/evaluate_methods.py)

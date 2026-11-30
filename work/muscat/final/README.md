@@ -1,5 +1,7 @@
 # Predicting employment status from the World Values Survey
 
+**Historical study.** For the active group target, model configuration and submission, use the [Q279 submission folder](../final%20assignment%20to%20submit/).
+
 The group selected Q279 as its research question. This folder contains the five-method comparison, prepared by Matthias Muscat for ICS5110 Applied Machine Learning. All methods use the same twelve background fields, three outputs and test respondents.
 
 **Start with the [six-page report](Q279_Employment_Report.pdf) or the [editable Word copy](Q279_Employment_Report.docx).** Logistic regression led on the main comparison with 71.55% test macro-F1 and 73.52% accuracy. Linear SVM had the lowest cost in the illustrative follow-up scenario.

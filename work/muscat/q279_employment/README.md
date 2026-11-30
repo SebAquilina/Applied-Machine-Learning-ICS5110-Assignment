@@ -1,5 +1,7 @@
 # Predicting employment status in the World Values Survey
 
+**Historical study.** For the active group target, model configuration and submission, use the [Q279 submission folder](../final%20assignment%20to%20submit/).
+
 Matthias Muscat · ICS5110 Applied Machine Learning · 29 November 2026
 
 **Multinomial logistic regression had the highest five-fold macro-F1 (0.7109) and test macro-F1 (0.7155).** It classified 73.52% of 19,195 held-out respondents correctly. In a follow-up scenario with a three-unit cost for missing an other-status respondent, linear SVM had the lowest total cost.

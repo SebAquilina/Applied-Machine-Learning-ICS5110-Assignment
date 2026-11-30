@@ -1,12 +1,14 @@
 # Matthias Muscat · Applied Machine Learning
 
-**Q279 employment-status assignment.** [Read the written report (PDF)](q279_employment/Q279_Employment_Report.pdf) · [Open the study folder with the editable report, notebook, figures and results](q279_employment/)
+**Current group assignment.** [Q279 employment study](final%20assignment%20to%20submit/) · [Configuration and agent handoff](final%20assignment%20to%20submit/Project_configuration.md) · [Final report](final%20assignment%20to%20submit/Q279_Employment_Report.pdf) · [Q279 logistic regression notebook](../../03_code/03_logistic_regression_muscat.ipynb)
+
+The material below records earlier Q51 and candidate-question experiments. Use the Q279 submission folder for current training, reporting and comparisons.
 
 ## Q51 food shortage data
 
 [Get the Wave 7 v6.0 source from WVS](https://doi.org/10.14281/18241.24) · [Rebuild the private four-category CSV](#rebuild-the-csv)
 
-[Review the actual survey results and confusion matrix](results/logistic_regression/) · [Open the executed logistic regression notebook](../../03_code/03_logistic_regression_muscat.ipynb)
+[Review the actual survey results and confusion matrix](results/logistic_regression/) · [Open the executed logistic regression notebook](archive/03_logistic_regression_muscat.ipynb)
 
 [View the two cleaning graphs and download the Word section for the group report](report/)
 
@@ -62,7 +64,7 @@ The script preserves source order. Use the same split for every model and fit an
 
 ## Run the logistic regression notebook
 
-The [executed notebook](../../03_code/03_logistic_regression_muscat.ipynb) shows the actual survey run on GitHub. Put the private CSV at the rebuild path above, open the notebook in Jupyter and select **Run All** to reproduce it. The defaults are `DATA_SOURCE = "survey"` and `SPLIT_CSV = None`. The loader verifies the dataset checksum. The run used Python 3.12.14, scikit-learn 1.8.0, pandas 2.2.3, NumPy 2.3.5 and Matplotlib 3.10.8. The notebook also imports SciPy and threadpoolctl, which are scikit-learn dependencies.
+The [executed notebook](archive/03_logistic_regression_muscat.ipynb) shows the actual survey run on GitHub. Put the private CSV at the rebuild path above, open the notebook in Jupyter and select **Run All** to reproduce it. The defaults are `DATA_SOURCE = "survey"` and `SPLIT_CSV = None`. The loader verifies the dataset checksum. The run used Python 3.12.14, scikit-learn 1.8.0, pandas 2.2.3, NumPy 2.3.5 and Matplotlib 3.10.8. The notebook also imports SciPy and threadpoolctl, which are scikit-learn dependencies.
 
 Sorting by source row and stratifying by Q51 with seed 42 gives 77,363 training respondents and 19,341 test respondents. Five-fold validation within training compares eight model settings by macro-F1, with scaling fitted inside each fold. The held-out macro-F1 was 0.304 for logistic regression and 0.204 for always predicting “never”. [Results by answer, model parameters and confusion matrix](results/logistic_regression/)
 
@@ -74,4 +76,4 @@ The alternative-question study compares three-class employment and marital statu
 
 ## Employment-status classification
 
-Matthias's Q279 experiment predicts paid work, retirement or another reported status with five methods using all valid employment answers. [Cleaned cohort, notebook, figures and comparison](q279_employment/)
+[Current submission](final%20assignment%20to%20submit/) · [Earlier Q279 development snapshot](q279_employment/)
