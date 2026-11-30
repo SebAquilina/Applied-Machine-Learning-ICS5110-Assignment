@@ -1,5 +1,7 @@
 # ICS5110 Applied Machine Learning · Q279 employment status
 
+[Open the final group review folder](final/) or [download final.zip](final/final.zip) for the report, all five techniques, scripts, results and dashboard.
+
 The group asks whether twelve background fields can predict paid employment, retirement or another reported status in World Values Survey Wave 7. We compare linear SVM, least-squares linear regression, multinomial logistic regression, a decision tree and K-means on the same respondents. Start with the [group report](work/muscat/final%20assignment%20to%20submit/Q279_Employment_Report.pdf), [approved configuration](work/muscat/final%20assignment%20to%20submit/Project_configuration.md) and [submission folder](work/muscat/final%20assignment%20to%20submit/).
 
 ## For contributors and agents
