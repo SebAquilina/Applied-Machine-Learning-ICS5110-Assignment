@@ -1,0 +1,9 @@
+q279_original,test,train,total,answer,class
+1,6987,27982,34969,Full-time,Paid employment
+2,1614,6652,8266,Part-time,Paid employment
+3,2781,10971,13752,Self-employed,Paid employment
+4,2414,9665,12079,Retired / pensioned,Retired or pensioned
+5,2607,10131,12738,Homemaker,Other reported status
+6,1133,4505,5638,Student,Other reported status
+7,1433,5953,7386,Unemployed,Other reported status
+8,226,933,1159,Other,Other reported status

@@ -1,0 +1,298 @@
+{
+  "train_n": 76792,
+  "test_n": 19195,
+  "majority": {
+    "macro_f1": 0.2481603819864604,
+    "accuracy": 0.5929669184683511,
+    "macro_recall": 0.3333333333333333,
+    "confusion": [
+      [
+        11382,
+        0,
+        0
+      ],
+      [
+        2414,
+        0,
+        0
+      ],
+      [
+        5399,
+        0,
+        0
+      ]
+    ],
+    "macro_f1_95_interval": [
+      0.2481603819864604,
+      0.2481603819864604
+    ],
+    "classes": {
+      "Paid employment": {
+        "precision": 0.5929669184683511,
+        "recall": 1.0,
+        "f1-score": 0.7444811459593812,
+        "support": 11382.0
+      },
+      "Retired or pensioned": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2414.0
+      },
+      "Other reported status": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 5399.0
+      }
+    }
+  },
+  "families": {
+    "kmeans": {
+      "macro_f1": 0.49716711371304684,
+      "accuracy": 0.5608752279239385,
+      "macro_recall": 0.5548348037470736,
+      "confusion": [
+        [
+          7544,
+          2190,
+          1648
+        ],
+        [
+          425,
+          1768,
+          221
+        ],
+        [
+          2994,
+          951,
+          1454
+        ]
+      ],
+      "macro_f1_95_interval": [
+        0.49005187197199945,
+        0.5041637271796848
+      ],
+      "classes": {
+        "Paid employment": {
+          "precision": 0.6881328103621271,
+          "recall": 0.662800913723423,
+          "f1-score": 0.6752293577981652,
+          "support": 11382.0
+        },
+        "Retired or pensioned": {
+          "precision": 0.3601548176818089,
+          "recall": 0.7323943661971831,
+          "f1-score": 0.48286221493923254,
+          "support": 2414.0
+        },
+        "Other reported status": {
+          "precision": 0.43755642491724345,
+          "recall": 0.2693091313206149,
+          "f1-score": 0.33340976840174275,
+          "support": 5399.0
+        }
+      },
+      "clustering": {
+        "test_adjusted_rand": 0.010797902360025313,
+        "test_silhouette_n2000": 0.08354206288309672,
+        "train_majority_purity": 0.5959865611001146,
+        "clusters_mapped_per_class": [
+          20,
+          10,
+          6
+        ]
+      }
+    },
+    "logistic": {
+      "macro_f1": 0.7154769396041928,
+      "accuracy": 0.735243553008596,
+      "macro_recall": 0.710770308749138,
+      "confusion": [
+        [
+          9050,
+          368,
+          1964
+        ],
+        [
+          498,
+          1744,
+          172
+        ],
+        [
+          1907,
+          173,
+          3319
+        ]
+      ],
+      "macro_f1_95_interval": [
+        0.7084462605970058,
+        0.7225513714169851
+      ],
+      "classes": {
+        "Paid employment": {
+          "precision": 0.7900480139676997,
+          "recall": 0.7951150940080829,
+          "f1-score": 0.7925734553575339,
+          "support": 11382.0
+        },
+        "Retired or pensioned": {
+          "precision": 0.7632385120350109,
+          "recall": 0.7224523612261806,
+          "f1-score": 0.7422855926792935,
+          "support": 2414.0
+        },
+        "Other reported status": {
+          "precision": 0.6084326306141155,
+          "recall": 0.6147434710131506,
+          "f1-score": 0.6115717707757509,
+          "support": 5399.0
+        }
+      }
+    },
+    "svm": {
+      "macro_f1": 0.7119107584157861,
+      "accuracy": 0.7283667621776504,
+      "macro_recall": 0.7172390785601598,
+      "confusion": [
+        [
+          8736,
+          432,
+          2214
+        ],
+        [
+          417,
+          1802,
+          195
+        ],
+        [
+          1726,
+          230,
+          3443
+        ]
+      ],
+      "macro_f1_95_interval": [
+        0.7049850461623836,
+        0.7186605913923031
+      ],
+      "classes": {
+        "Paid employment": {
+          "precision": 0.8030149829947606,
+          "recall": 0.7675276752767528,
+          "f1-score": 0.7848704011499933,
+          "support": 11382.0
+        },
+        "Retired or pensioned": {
+          "precision": 0.7313311688311688,
+          "recall": 0.7464788732394366,
+          "f1-score": 0.7388273882738827,
+          "support": 2414.0
+        },
+        "Other reported status": {
+          "precision": 0.5883458646616542,
+          "recall": 0.6377106871642897,
+          "f1-score": 0.6120344858234824,
+          "support": 5399.0
+        }
+      }
+    },
+    "least_squares": {
+      "macro_f1": 0.7053891249336144,
+      "accuracy": 0.7284709559781193,
+      "macro_recall": 0.7091944014091419,
+      "confusion": [
+        [
+          8903,
+          446,
+          2033
+        ],
+        [
+          459,
+          1766,
+          189
+        ],
+        [
+          1809,
+          276,
+          3314
+        ]
+      ],
+      "macro_f1_95_interval": [
+        0.6983999184407066,
+        0.7124916926461957
+      ],
+      "classes": {
+        "Paid employment": {
+          "precision": 0.7969743084773073,
+          "recall": 0.7821999648567914,
+          "f1-score": 0.7895180242096396,
+          "support": 11382.0
+        },
+        "Retired or pensioned": {
+          "precision": 0.7098070739549839,
+          "recall": 0.7315658657829329,
+          "f1-score": 0.7205222358221134,
+          "support": 2414.0
+        },
+        "Other reported status": {
+          "precision": 0.5986271676300579,
+          "recall": 0.6138173735877014,
+          "f1-score": 0.6061271147690901,
+          "support": 5399.0
+        }
+      }
+    },
+    "tree": {
+      "macro_f1": 0.6947119706445228,
+      "accuracy": 0.7211252930450638,
+      "macro_recall": 0.7017699285160043,
+      "confusion": [
+        [
+          8880,
+          553,
+          1949
+        ],
+        [
+          446,
+          1773,
+          195
+        ],
+        [
+          1920,
+          290,
+          3189
+        ]
+      ],
+      "macro_f1_95_interval": [
+        0.687727452756545,
+        0.7018560284617258
+      ],
+      "classes": {
+        "Paid employment": {
+          "precision": 0.7896140850080029,
+          "recall": 0.7801792303637322,
+          "f1-score": 0.7848683047551706,
+          "support": 11382.0
+        },
+        "Retired or pensioned": {
+          "precision": 0.6777522935779816,
+          "recall": 0.7344656172328086,
+          "f1-score": 0.7049701789264413,
+          "support": 2414.0
+        },
+        "Other reported status": {
+          "precision": 0.5979748734295893,
+          "recall": 0.5906649379514725,
+          "f1-score": 0.5942974282519567,
+          "support": 5399.0
+        }
+      }
+    }
+  },
+  "selected": "logistic",
+  "cv_runner_up": "svm",
+  "paired_difference_interval": [
+    9.838134326873865e-05,
+    0.0069516721039677805
+  ]
+}
